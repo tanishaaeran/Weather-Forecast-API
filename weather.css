@@ -1,0 +1,384 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+
+    font-family: 'DM Sans', sans-serif;
+    color: #ffffff;
+
+    /* Your rainy sky image */
+
+    background:
+        linear-gradient(
+            rgba(75, 105, 155, 0.12),
+            rgba(75, 105, 155, 0.12)
+        ),
+        url("images/rainy-sky.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* MAIN GLASS CONTAINER */
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 950px;
+    padding: 40px;
+
+    border-radius: 30px;
+
+    background: rgba(220, 230, 255, 0.20);
+
+    backdrop-filter: blur(15px) saturate(135%);
+    -webkit-backdrop-filter: blur(15px) saturate(135%);
+
+    border: 1px solid rgba(255,255,255,0.65);
+
+    box-shadow:
+        0 20px 60px rgba(50,80,130,0.18),
+        inset 0 1px 2px rgba(255,255,255,0.85);
+
+    overflow: hidden;
+}
+
+/* GLASS REFLECTION */
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        125deg,
+        rgba(255,255,255,0.25),
+        transparent 40%,
+        rgba(255,255,255,0.08)
+    );
+
+    pointer-events: none;
+}
+
+.container > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -1px;
+
+    text-shadow: 0 3px 15px rgba(60,90,140,0.2);
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.95);
+    letter-spacing: 1px;
+}
+
+/* SEARCH FORM */
+
+form {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+input {
+    width: 65%;
+    padding: 16px 20px;
+
+    border: 1px solid rgba(255,255,255,0.75);
+    border-radius: 18px;
+
+    background: rgba(255,255,255,0.24);
+
+    backdrop-filter: blur(15px);
+
+    color: darkgrey;
+    font-size: 14px;
+    outline: none;
+
+    box-shadow: inset 0 1px 3px rgba(255,255,255,0.3);
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.9);
+}
+
+input:focus {
+    background: rgba(255,255,255,0.35);
+    border-color: white;
+}
+
+/* SEARCH BUTTON */
+
+button {
+    padding: 14px 26px;
+
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 18px;
+
+    background: rgba(255,255,255,0.30);
+
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+
+    backdrop-filter: blur(12px);
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    box-shadow: 0 5px 15px rgba(60,90,140,0.12);
+}
+
+button:hover {
+    background: rgba(255,255,255,0.5);
+    transform: translateY(-3px);
+}
+
+/* WEATHER GLASS PANEL */
+
+#weather {
+    min-height: 180px;
+    padding: 30px;
+
+    border-radius: 23px;
+
+    background: rgba(225,235,255,0.23);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,0.7);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255,255,255,0.7),
+        0 10px 30px rgba(60,90,140,0.10);
+}
+
+#weather h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 29px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 15px;
+}
+
+#weather p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.95);
+    margin-top: 12px;
+    line-height: 1.8;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.welcome h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    color: white;
+}
+
+.welcome p {
+    color: rgba(255,255,255,0.9);
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 23px;
+        border-radius: 24px;
+    }
+
+    header h1 {
+        font-size: 33px;
+    }
+
+    form {
+        gap: 8px;
+    }
+
+    input {
+        width: 65%;
+        padding: 13px;
+    }
+
+    button {
+        padding: 12px 16px;
+    }
+
+    #weather {
+        padding: 22px;
+    }
+}
+
+/* WATER DROPLETS ON WEATHER CARD */
+
+#weather {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 15% 20%,
+            rgba(255,255,255,0.18) 0 2px,
+            transparent 5px),
+        radial-gradient(ellipse at 35% 75%,
+            rgba(255,255,255,0.2) 0 3px,
+            transparent 6px),
+        radial-gradient(ellipse at 65% 25%,
+            rgba(255,255,255,0.2) 0 2px,
+            transparent 5px),
+        radial-gradient(ellipse at 85% 65%,
+            rgba(255,255,255,0.2) 0 3px,
+            transparent 6px),
+        radial-gradient(ellipse at 92% 15%,
+            rgba(255,255,255,0.25) 0 2px,
+            transparent 5px),
+        rgba(225,235,255,0.23);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Tiny droplets and glossy highlights */
+
+#weather::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle at 10% 35%,
+            rgba(255,255,255,0.9) 0 1px,
+            rgba(150,190,235,0.4) 2px,
+            transparent 5px),
+
+        radial-gradient(circle at 25% 15%,
+            rgba(255,255,255,0.9) 0 2px,
+            rgba(150,190,235,0.4) 3px,
+            transparent 6px),
+
+        radial-gradient(circle at 48% 80%,
+            rgba(255,255,255,0.9) 0 2px,
+            rgba(150,190,235,0.4) 3px,
+            transparent 6px),
+
+        radial-gradient(circle at 72% 45%,
+            rgba(255,255,255,0.9) 0 1px,
+            rgba(150,190,235,0.4) 2px,
+            transparent 5px),
+
+        radial-gradient(circle at 90% 85%,
+            rgba(255,255,255,0.9) 0 2px,
+            rgba(150,190,235,0.4) 3px,
+            transparent 6px);
+
+    opacity: 0.9;
+}
+
+/* Keep text above droplets */
+
+#weather > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* VISIBLE WATER DROPLETS */
+
+#weather::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(ellipse at 10% 20%,
+            rgba(255,255,255,0.95) 0 3px,
+            rgba(180,220,255,0.65) 4px,
+            transparent 10px),
+
+        radial-gradient(ellipse at 25% 70%,
+            rgba(255,255,255,0.95) 0 4px,
+            rgba(170,215,255,0.6) 5px,
+            transparent 12px),
+
+        radial-gradient(ellipse at 45% 18%,
+            rgba(255,255,255,0.95) 0 3px,
+            rgba(170,215,255,0.6) 4px,
+            transparent 10px),
+
+        radial-gradient(ellipse at 68% 78%,
+            rgba(255,255,255,0.95) 0 4px,
+            rgba(170,215,255,0.6) 5px,
+            transparent 12px),
+
+        radial-gradient(ellipse at 88% 25%,
+            rgba(255,255,255,0.95) 0 3px,
+            rgba(170,215,255,0.6) 4px,
+            transparent 10px),
+
+        radial-gradient(ellipse at 92% 85%,
+            rgba(255,255,255,0.95) 0 4px,
+            rgba(170,215,255,0.6) 5px,
+            transparent 12px);
+}
+#weather {
+    position: relative;
+    overflow: hidden;
+}
+
